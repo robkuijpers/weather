@@ -1,0 +1,50 @@
+@use "mixins";
+@use '@angular/material' as mat;
+
+.green-center {
+  @include mixins.green-center;
+}
+
+.page-content {
+  max-width: 960px;
+  //background-color: rgb(237 242 251);
+  margin: auto;
+  padding: 20px;
+  height: 100vh;
+}
+
+.form-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.form-field  {
+  width: 90%;
+}
+
+.two-grid-cols {
+  grid-column-start: 1;
+  grid-column-end: 3;
+}
+
+.double-form-field {
+  width: 95%;
+}
+
+@media only screen and (max-width: 680px) {
+  .page-content {
+    max-width: 540px;
+    background-color: rgb(237 242 251);
+    margin: auto;
+    padding: 10px;
+    height: 100vh;
+  }
+}
+
+// Customize the entire app. Change :root to your selector if you want to scope the styles.
+mat-form-field {
+  @include mat.form-field-overrides((
+    filled-container-color: orange,
+  ));
+}

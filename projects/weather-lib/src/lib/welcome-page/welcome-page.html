@@ -1,0 +1,57 @@
+<nav>
+  <a class="site-title">Demo App</a>
+  <ul class="nav-bar">
+    <li class="nav-item"><a class="nav-link" routerLink="/welcome" >Home</a></li>
+    <li class="nav-item"><a class="nav-link" routerLink="/starwars" routerLinkActive="active">Starwars</a></li>
+    <li class="nav-item"><a class="nav-link" routerLink="/weather" routerLinkActive="active">Weather</a></li>
+  </ul>
+</nav>
+
+<h1 class="page-title"> {{ pageTitle }}</h1>
+<div class="page-content">
+
+  <div class="form-container">
+    <div>
+      <mat-form-field class="form-field">
+        <mat-label>Name</mat-label>
+        <input matInput required>
+      </mat-form-field>
+    </div>
+    <div>
+      <mat-form-field class="form-field">
+        <mat-label>Email</mat-label>
+        <input matInput>
+      </mat-form-field>
+    </div>
+    <div>
+      <mat-form-field class="form-field">
+        <mat-label>Phonenumber</mat-label>
+        <input matInput>
+      </mat-form-field>
+    </div>
+    <div>
+      <mat-form-field class="form-field">
+        <mat-label>Date of birth</mat-label>
+        <input matInput>
+      </mat-form-field>
+    </div>
+    <div class="two-grid-cols">
+       <mat-form-field class="double-form-field">
+          <mat-label>Address</mat-label>
+          <textarea matInput></textarea>
+        </mat-form-field>
+    </div>
+    <div class="two-grid-cols">
+      <mat-form-field class="double-form-field">
+        <mat-label>Country</mat-label>
+        <mat-select>
+          <mat-option value="one">Nederland</mat-option>
+          <mat-option value="two">Spanje</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+    <button matButton="filled" style="max-width: 100px;">Submit</button>
+  </div>
+
+  <!-- <div class="green-center">Test mixin</div> -->
+</div>

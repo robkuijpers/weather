@@ -1,0 +1,29 @@
+<nav>
+  <a class="site-title">Demo App</a>
+  <ul class="nav-bar">
+    <li class="nav-item"><a class="nav-link" routerLink="/welcome" routerLinkActive="active">Home</a></li>
+    <li class="nav-item"><a class="nav-link" routerLink="/starwars" routerLinkActive="active">Starwars</a></li>
+    <li class="nav-item"><a class="nav-link" routerLink="/weather">Weather</a></li>
+  </ul>
+</nav>
+
+<h1 class="page-title">{{ pageTitle }}</h1>
+<div class="page-content">
+  <button
+    matButton="elevated"
+    style="margin: 20px 0;"
+    (click)="weatherDetails.set(!weatherDetails())">
+    {{ weatherDetails() ? 'Less' : 'More' }} details
+  </button>
+  <div>
+    <weather-widget
+      city="{{city}}"
+      temperature="{{temperature}}"
+      condition="{{condition}}"
+      [lastUpdated]="lastUpdated"
+      (refresh)="refreshWeather()"
+      [(expanded)]="weatherDetails"
+    >
+    </weather-widget>
+  </div>
+</div>

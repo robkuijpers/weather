@@ -1,0 +1,57 @@
+<nav>
+  <a class="site-title">Demo App</a>
+  <ul class="nav-bar">
+    <li class="nav-item"><a class="nav-link" routerLink="/welcome" routerLinkActive="active">Home</a></li>
+    <li class="nav-item"><a class="nav-link" routerLink="/starwars">Starwars</a></li>
+    <li class="nav-item"><a class="nav-link" routerLink="/weather" routerLinkActive="active">Weather</a></li>
+  </ul>
+</nav>
+
+<h1 class="page-title">{{ pageTitle }}</h1>
+<div class="page-content">
+
+
+    <mat-form-field>
+     <mat-label>Select vehicle</mat-label>
+     <mat-select
+       [value]="selectedModel()"
+       (selectionChange)="selectedModel.set($event.value)"
+     >
+        <mat-option value="" selected>Select a vehicle</mat-option>
+        <!-- @for(model of vehicleModels(); track model) {
+            <mat-option>{{ model }}</mat-option>
+        } -->
+
+        <mat-option *ngFor="let model of vehicleModels()" [value]="model">
+          {{ model }}
+        </mat-option>
+
+     </mat-select>
+    </mat-form-field>
+
+
+    <!-- <select [(ngModel)]="selectedModel">
+        <option value="" selected>Select a vehicle</option>
+        @for(model of vehicleModels(); track model) {
+          <option>{{ model }}</option>
+        }
+    </select> -->
+
+  @if (isLoading()) {
+    <div>... loading vehicles</div>
+  } @else if (errorMessage()){
+    <div style='color: red'>An error occurred: {{ errorMessage() }}</div>
+  } @else {
+
+     @if (vehicles().length) {
+
+          @for (vehicle of vehicles(); track vehicle) {
+            <div>{{ vehicle.name}}</div>
+         }
+
+     }  @else {
+       <div>No vehicles found</div>
+     }
+  }
+
+</div>
