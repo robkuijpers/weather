@@ -4,7 +4,7 @@ import { StarwarsService, Vehicle } from './starwars.service';
 import { HttpErrorResponse } from '@angular/common/http';
 import { MatSelectModule } from '@angular/material/select';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { CommonModule } from '@angular/common';
+
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { setErrorMessage } from './error-message';
 
@@ -12,7 +12,7 @@ import { setErrorMessage } from './error-message';
   selector: 'weather-page',
   templateUrl: './starwars-page.html',
   styleUrls: ['./starwars-page.scss'],
-  imports: [CommonModule, FormsModule, ReactiveFormsModule, MatFormFieldModule, MatSelectModule, RouterLink, RouterLinkActive],
+  imports: [FormsModule, ReactiveFormsModule, MatFormFieldModule, MatSelectModule, RouterLink, RouterLinkActive],
   standalone: true,
 })
 export class StarwarsPage  {

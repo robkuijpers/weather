@@ -10,7 +10,8 @@ export const routes: Routes = [
     {
         path: 'weather',
         loadComponent: () => import('weather-lib').then(m => m.WeatherPage),
-        title: 'Weather'  },
+        title: 'Weather'
+    },
     {
         path: 'starwars',
         loadChildren: () => import('weather-lib').then(m => m.STARWARS_ROUTES),

@@ -11,47 +11,49 @@
 <div class="page-content">
 
 
-    <mat-form-field>
-     <mat-label>Select vehicle</mat-label>
-     <mat-select
-       [value]="selectedModel()"
-       (selectionChange)="selectedModel.set($event.value)"
-     >
-        <mat-option value="" selected>Select a vehicle</mat-option>
-        <!-- @for(model of vehicleModels(); track model) {
-            <mat-option>{{ model }}</mat-option>
-        } -->
+  <mat-form-field>
+    <mat-label>Select vehicle</mat-label>
+    <mat-select
+      [value]="selectedModel()"
+      (selectionChange)="selectedModel.set($event.value)"
+      >
+      <mat-option value="" selected>Select a vehicle</mat-option>
+      <!-- @for(model of vehicleModels(); track model) {
+      <mat-option>{{ model }}</mat-option>
+      } -->
 
-        <mat-option *ngFor="let model of vehicleModels()" [value]="model">
+      @for (model of vehicleModels(); track model) {
+        <mat-option [value]="model">
           {{ model }}
         </mat-option>
+      }
 
-     </mat-select>
-    </mat-form-field>
+    </mat-select>
+  </mat-form-field>
 
 
-    <!-- <select [(ngModel)]="selectedModel">
-        <option value="" selected>Select a vehicle</option>
-        @for(model of vehicleModels(); track model) {
-          <option>{{ model }}</option>
-        }
-    </select> -->
-
-  @if (isLoading()) {
-    <div>... loading vehicles</div>
-  } @else if (errorMessage()){
-    <div style='color: red'>An error occurred: {{ errorMessage() }}</div>
-  } @else {
-
-     @if (vehicles().length) {
-
-          @for (vehicle of vehicles(); track vehicle) {
-            <div>{{ vehicle.name}}</div>
-         }
-
-     }  @else {
-       <div>No vehicles found</div>
-     }
+  <!-- <select [(ngModel)]="selectedModel">
+  <option value="" selected>Select a vehicle</option>
+  @for(model of vehicleModels(); track model) {
+    <option>{{ model }}</option>
   }
+</select> -->
+
+@if (isLoading()) {
+  <div>... loading vehicles</div>
+} @else if (errorMessage()){
+  <div style='color: red'>An error occurred: {{ errorMessage() }}</div>
+} @else {
+
+  @if (vehicles().length) {
+
+    @for (vehicle of vehicles(); track vehicle) {
+      <div>{{ vehicle.name}}</div>
+    }
+
+    }  @else {
+    <div>No vehicles found</div>
+  }
+}
 
 </div>
